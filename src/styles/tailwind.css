@@ -1,0 +1,290 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700;800;900&family=Antic+Didone&display=swap');
+
+:root {
+  --background: 0 0% 4%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 98%;
+  --primary: 38 92% 50%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 38 70% 40%;
+  --accent-foreground: 0 0% 98%;
+  --border: 0 0% 15%;
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  font-family: 'Antic Didone', 'Playfair Display', serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Scrolling text */
+.scrolling-text-snap {
+  height: 12vh;
+  min-height: 60px;
+  max-height: 120px;
+  display: flex;
+  align-items: center;
+  background: rgb(11, 11, 11);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .scrolling-text-snap { height: 14vh; min-height: 80px; max-height: 140px; }
+}
+@media (min-width: 1024px) {
+  .scrolling-text-snap { height: 16vh; min-height: 100px; max-height: 160px; }
+}
+@media (min-width: 1440px) {
+  .scrolling-text-snap { height: 18vh; min-height: 120px; max-height: 180px; }
+}
+
+.scrolling-text-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.scrolling-text-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+.scrolling-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-right: 1.5rem;
+  line-height: 1;
+}
+
+@media (min-width: 480px) { .scrolling-text { font-size: 2rem; } }
+@media (min-width: 640px) { .scrolling-text { font-size: 2.5rem; padding-right: 2.5rem; } }
+@media (min-width: 768px) { .scrolling-text { font-size: 3rem; padding-right: 3rem; } }
+@media (min-width: 1024px) { .scrolling-text { font-size: 3.5rem; } }
+@media (min-width: 1280px) { .scrolling-text { font-size: 4rem; } }
+
+.stroked-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255, 255, 255);
+}
+
+@media (min-width: 640px) { .stroked-text { -webkit-text-stroke: 1.2px rgb(255, 255, 255); } }
+@media (min-width: 1024px) { .stroked-text { -webkit-text-stroke: 1.5px rgb(255, 255, 255); } }
+
+.brand-font {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.1em;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Font classes */
+.font-antipoda {
+  font-family: 'Antic Didone', 'Playfair Display', serif;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-the-seasons {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.75rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) { .text-section-title { font-size: clamp(2rem, 7vw, 5.5rem); } }
+@media (min-width: 1024px) { .text-section-title { font-size: clamp(2.5rem, 8vw, 6rem); } }
+
+/* Noise overlay */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 1;
+}
+
+/* Menu icon */
+.menu-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  z-index: 50;
+  position: relative;
+}
+
+.menu-icon .square {
+  width: 100%;
+  height: 100%;
+  background-color: hsl(var(--foreground));
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-icon.cross {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-template-columns: none;
+  gap: 0;
+}
+
+.menu-icon.cross .square { display: none; }
+
+.menu-icon.cross::before,
+.menu-icon.cross::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background-color: hsl(var(--foreground));
+  transition: all 0.3s ease;
+}
+
+.menu-icon.cross::before { transform: rotate(45deg); }
+.menu-icon.cross::after { transform: rotate(-45deg); }
+
+.menu-icon.active { transform: rotate(90deg); }
+.menu-icon.active .square { background-color: hsl(var(--muted-foreground)); }
+
+@media (max-width: 768px) { .menu-icon { width: 28px; height: 28px; } }
+@media (max-width: 480px) { .menu-icon { width: 24px; height: 24px; gap: 2px; } }
+
+/* Portfolio circles */
+.portfolio-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.portfolio-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  transform: translate(-50%, -50%);
+}
+
+/* Scroll section */
+.scroll-section {
+  position: relative;
+  height: 300vh;
+  background: #000;
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Menu hover items */
+.menu-item-hover {
+  position: relative;
+  cursor: pointer;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+.menu-item-hover:hover {
+  background: white;
+  color: black;
+}
+
+.menu-item-hover:hover h3 {
+  color: black;
+}
+
+.menu-item-hover:hover span {
+  color: rgba(0,0,0,0.5);
+}
+
+/* Cocktail card */
+.cocktail-card {
+  transition: all 0.5s ease;
+}
+
+.cocktail-card:hover .cocktail-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cocktail-desc {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.5s ease;
+}
+
+/* Btn outline accent */
+.btn-outline-accent {
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.75rem 2rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(var(--foreground));
+  transition: all 0.3s ease;
+}
+
+.btn-outline-accent:hover {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
+}
