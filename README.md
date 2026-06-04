@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Next.js
 
 A modern Next.js 15 application built with TypeScript and Tailwind CSS.
@@ -89,3 +90,39 @@ You can check out the [Next.js GitHub repository](https://github.com/vercel/next
 - Styled with Tailwind CSS
 
 Built with ❤️ on Rocket.new
+=======
+# BaBaReeba Clone
+
+A modern and responsive website inspired by BaBaReeba, built using Next.js, TypeScript, Tailwind CSS, and modern web animations.
+
+## Features
+
+* Responsive Design
+* Modern UI/UX
+* Smooth Animations
+* Next.js App Router
+* Tailwind CSS Styling
+* Optimized Performance
+
+## Tech Stack
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* React
+
+## Installation
+
+```bash
+npm install
+npm run dev
+```
+
+## Live Demo
+
+https://ba-ba-reeba.vercel.app
+
+## Author
+
+Prajwal More
+>>>>>>> 50b5a303b8a25b4405e35ac9956374a340a7c4f1
